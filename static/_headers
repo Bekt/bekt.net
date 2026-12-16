@@ -6,6 +6,3 @@
   X-Server: Bekt-gpus
   Strict-Transport-Security: max-age=31536000
   Referrer-Policy: same-origin
-{{- if site.Params.noindex }}
-  X-Robots-Tag: noindex, nofollow
-{{- end }}
