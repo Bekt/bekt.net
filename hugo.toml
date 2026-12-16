@@ -2,6 +2,7 @@ baseURL = "https://bekt.net/"
 locale = "en-us"
 title = "Kanat Bekt"
 disableHugoGeneratorInject = true
+enableRobotsTXT = true
 disableKinds = ["section", "taxonomy", "term", "RSS"]
 
 [frontmatter]
@@ -24,10 +25,21 @@ disableKinds = ["section", "taxonomy", "term", "RSS"]
   baseName = "feed"
   isPlainText = true
 
+# Generated so the X-Robots-Tag header can follow params.noindex.
+[mediaTypes."text/x-cloudflare-headers"]
+  suffixes = [""]
+[outputFormats.headers]
+  mediaType = "text/x-cloudflare-headers"
+  baseName = "_headers"
+  isPlainText = true
+  notAlternative = true
+
 [outputs]
-  home = ["html", "feedxml", "feedjson"]
+  home = ["html", "feedxml", "feedjson", "headers"]
 
 [params]
+  # Test deployment: keep out of search engines. Set to false when going live.
+  noindex = true
   kb_baseurl = "https://bekt.net"
   kb_feed_title = "Posts by Kanat"
   kb_github_repo = "https://github.com/Bekt/bekt.net"

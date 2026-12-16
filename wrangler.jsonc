@@ -1,0 +1,16 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Must match the Worker name in the Cloudflare dashboard (Workers Builds).
+  "name": "bekt-net",
+  "compatibility_date": "2026-12-16",
+  // Static site only: no Worker script, just the Hugo output.
+  "assets": {
+    "directory": "./public"
+  },
+  // Only serve on the custom domain below, never on *.workers.dev.
+  "workers_dev": false,
+  // Test deployment. Change this to bekt.net (and set noindex = false in hugo.toml) at launch.
+  "routes": [
+    { "pattern": "v2.bekt.net", "custom_domain": true }
+  ]
+}

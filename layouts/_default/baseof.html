@@ -4,6 +4,9 @@
   <title>{{ if .IsHome }}Kanat Bekt{{ else }}{{ .Title }} | Kanat Bekt{{ end }}</title>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  {{- if site.Params.noindex }}
+  <meta name="robots" content="noindex, nofollow">
+  {{- end }}
 
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/assets/img/favicon.png" type="image/png" sizes="192x192">
