@@ -318,3 +318,6 @@ blockquote {
 .icon svg[fill="none"] { fill: none; }
 .links .social .icon { vertical-align: middle; }
 .links .social .icon svg { width: 1em; height: 1em; }
+
+/* Hide Disqus "Also on ..." recommendations */
+#disqus_recommendations { display: none; }
