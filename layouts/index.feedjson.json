@@ -1,0 +1,5 @@
+{{- $posts := slice -}}
+{{- range first 20 (where site.RegularPages "Section" "posts") -}}
+  {{- $posts = $posts | append (dict "title" .Title "excerpt" (.Summary | string) "content" (.Content | string) "tags" .Params.tags "published" (.Date.Format "2006-01-02 15:04:05 -0700") "url" (printf "%s%s" site.Params.kb_baseurl .RelPermalink)) -}}
+{{- end -}}
+{{- dict "description" "Kanat Bekt Blog" "url" (printf "%s/" site.Params.kb_baseurl) "posts" $posts | jsonify (dict "indent" "  ") -}}

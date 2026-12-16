@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
+	<channel>
+		<description>{{ site.Params.kb_feed_title }}</description>
+		<url>{{ site.Params.kb_baseurl }}</url>
+		<atom:link href="{{ site.Params.kb_baseurl }}/feed.xml" rel="self" type="application/rss+xml" />
+		{{ range first 20 (where site.RegularPages "Section" "posts") }}
+			<item>
+				<title>{{ .Title | transform.XMLEscape }}</title>
+				<excerpt>{{ .Summary | transform.XMLEscape }}</excerpt>
+				<content>{{ .RawContent | transform.XMLEscape }}</content>
+				<published>{{ .Date.Format "2006-01-02 15:04:05 -0700" }}</published>
+				<url>{{ site.Params.kb_baseurl }}{{ .RelPermalink }}</url>
+				<guid isPermaLink="true">{{ site.Params.kb_baseurl }}{{ .RelPermalink }}</guid>
+			</item>
+		{{ end }}
+	</channel>
+</rss>

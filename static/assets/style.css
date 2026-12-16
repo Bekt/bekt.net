@@ -1,0 +1,320 @@
+/* http://meyerweb.com/eric/tools/css/reset/
+   v2.0 | 20110126
+   License: none (public domain)
+*/
+html, body, div, span, applet, object, iframe,
+h1, h2, h3, h4, h5, h6, p, blockquote, pre,
+a, abbr, acronym, address, big, cite, code,
+del, dfn, em, img, ins, kbd, q, s, samp,
+small, strike, strong, sub, sup, tt, var,
+b, u, i, center,
+dl, dt, dd, ol, ul, li,
+fieldset, form, label, legend,
+table, caption, tbody, tfoot, thead, tr, th, td,
+article, aside, canvas, details, embed,
+figure, figcaption, footer, header, hgroup,
+menu, nav, output, ruby, section, summary,
+time, mark, audio, video {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 100%;
+  vertical-align: baseline;
+}
+
+/* HTML5 display-role reset for older browsers */
+article, aside, details, figcaption, figure,
+footer, header, hgroup, menu, nav, section {
+  display: block;
+}
+
+body {
+  line-height: 1;
+}
+
+ol, ul {
+  list-style: none;
+}
+
+blockquote, q {
+  quotes: none;
+}
+
+blockquote:before, blockquote:after,
+q:before, q:after {
+  content: "";
+  content: none;
+}
+
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+html {
+  text-rendering: optimizeLegibility;
+  /* Lighter text rendering on macOS; intentionally kept despite the prefixes. */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+pre {
+  overflow-x: auto;
+}
+
+a:focus-visible, button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+a, a:focus, a:hover, a:visited, a:active {
+  color: rgb(15.1260504202%, 42.8571428571%, 64.2857142857%);
+  text-decoration: none;
+}
+
+a:focus, a:hover {
+  text-decoration: underline;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700;
+  margin: 10px 0;
+}
+
+h1 {
+  font-size: 1.8rem;
+}
+
+h2 {
+  font-size: 1.6rem;
+}
+
+h3 {
+  font-size: 1.4rem;
+}
+
+h4 {
+  font-size: 1.2rem;
+}
+
+h5 {
+  font-size: 1rem;
+}
+
+h6 {
+  font-size: 0.8rem;
+}
+
+p {
+  margin: 1em 0;
+}
+
+small {
+  font-size: 0.8rem;
+}
+
+body {
+  font-family: "Merriweather", "Georgia", serif;
+  color: #444;
+  font-weight: 400;
+  font-size: 1rem;
+  background-color: #fff;
+  line-height: 1.5;
+}
+
+#content {
+  padding: 1em;
+  max-width: 850px;
+  line-height: 1.7;
+}
+
+#sidebar {
+  width: 280px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  background: #184466;
+  overflow-y: auto;
+}
+
+.sidebar {
+  font-family: "Helvetica", "Arial", sans-serif;
+  padding: 1em;
+  color: #ddd;
+}
+
+@media (min-width: 48em) {
+  #content {
+    padding-left: 296px;
+  }
+  .logo-mobile {
+    display: none;
+  }
+}
+@media (max-width: 47.99em) {
+  #sidebar {
+    margin-left: 0;
+    position: relative;
+    width: 100%;
+    display: block;
+  }
+  #sidebar:not(.mobile-visible) section {
+    display: none;
+  }
+  .logo {
+    display: none;
+  }
+}
+#sidebar a {
+  color: #fff;
+  text-decoration: none;
+}
+#sidebar a:focus, #sidebar a:hover {
+  text-decoration: underline;
+}
+
+#content h1, #content h2, #content h3, #content h4, #content h5, #content h6 {
+  font-weight: 400;
+}
+
+.pic {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 3px;
+  background-color: #eee;
+  border: 1px solid #999;
+  border-radius: 3px;
+}
+
+.logo h1, .logo-mobile h1 {
+  color: #fff;
+  text-transform: uppercase;
+  margin: 0;
+  line-height: 1.2;
+}
+.logo h1 a:hover, .logo-mobile h1 a:hover {
+  color: #eee !important;
+}
+.logo h1 a:hover, .logo h1 a:focus, .logo-mobile h1 a:hover, .logo-mobile h1 a:focus {
+  text-decoration: none !important;
+}
+
+.logo-mobile .hamburger button {
+  display: block;
+  width: 100%;
+  padding: 0.5em 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  font: inherit;
+  text-align: left;
+  text-transform: inherit;
+  cursor: pointer;
+}
+
+.links span {
+  text-transform: uppercase;
+}
+.links ul {
+  list-style: none;
+  margin-left: 10px;
+}
+.links .social {
+  margin: 1em 0;
+}
+.links .social li {
+  display: inline-block;
+  font-size: 1.6rem;
+  transition: all 0.1s ease;
+}
+.links .social li a, .links .social li a:hover, .links .social li a:focus {
+  display: inline-block;
+  padding: 10px;
+  line-height: 1;
+  text-decoration: none !important;
+}
+.links .social li a:hover, .links .social li a:focus {
+  font-weight: bold !important;
+  color: #F0DE41 !important;
+}
+
+pre, code {
+  font-size: 0.9rem;
+  font-family: "Source Code Pro", "lucida console", monospace;
+  line-height: 1.4;
+}
+
+blockquote {
+  background: #f9f9f9;
+  border-left: 6px solid #ccc;
+  margin: 10px;
+  padding: 5px 15px;
+  font-style: italic;
+}
+
+.posts-list li {
+  margin-bottom: 1em;
+}
+.posts-list .title {
+  font-size: 1.4rem;
+  font-weight: 400;
+  margin-bottom: 0;
+}
+.posts-list .title:first-of-type {
+  margin-top: 0;
+}
+.posts-list .info {
+  color: rgb(36.6666666667%, 36.6666666667%, 36.6666666667%);
+}
+
+.post .title {
+  font-size: 1.6rem;
+  font-weight: 400;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+.post .info {
+  color: rgb(36.6666666667%, 36.6666666667%, 36.6666666667%);
+}
+.post .improve {
+  float: right;
+}
+@media (max-width: 47.99em) {
+  .post .improve {
+    float: none;
+    display: block;
+  }
+}
+.post ul {
+  list-style: circle;
+}
+.post ol {
+  list-style: decimal;
+}
+.post ul, .post ol {
+  margin: 10px;
+}
+.post ul li, .post ol li {
+  margin-left: 30px;
+  padding: 3px;
+}
+.post img {
+  display: block;
+  max-width: 100%;
+  margin: 0 auto;
+  vertical-align: middle;
+}
+
+/* inline svg icons */
+.icon { display: inline-block; vertical-align: -0.125em; }
+.icon svg { width: 1em; height: 1em; fill: currentColor; }
+.icon svg[fill="none"] { fill: none; }
+.links .social .icon { vertical-align: middle; }
+.links .social .icon svg { width: 1em; height: 1em; }

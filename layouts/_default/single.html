@@ -1,0 +1,23 @@
+{{ define "main" }}
+<article class="post">
+  <h1 class="title">{{ .Title }}</h1>
+  <span class="info">
+    {{ .Date.Format "02 Jan 2006" }}
+    Tags: <i>{{ delimit .Params.tags ", " }}</i>
+  </span>
+  <span class="improve">
+    <a href="{{ site.Params.kb_github_repo }}/edit/master/content/{{ .File.Path }}">
+      {{ partial "icon.html" "edit-2" }} &nbsp;Suggest changes</a>
+  </span>
+
+  <div class="post-content">
+    {{ .Content }}
+  </div>
+</article>
+
+<section>
+  <div class="comments">
+    {{ partial "comments.html" . }}
+  </div>
+</section>
+{{ end }}

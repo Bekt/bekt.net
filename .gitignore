@@ -1,7 +1,4 @@
-_site/
 .DS_Store
-*.Lock
-.sass-cache
-.jekyll-cache
-.jekyll-metadata
-vendor
+public/
+resources/
+.hugo_build.lock

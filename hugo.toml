@@ -1,0 +1,33 @@
+baseURL = "https://bekt.net/"
+locale = "en-us"
+title = "Kanat Bekt"
+disableHugoGeneratorInject = true
+disableKinds = ["section", "taxonomy", "term", "RSS"]
+
+[frontmatter]
+  date = [":filename", ":default"]
+
+[markup.goldmark.renderer]
+  unsafe = true
+
+# Syntax highlighting is done client-side by highlight.js.
+[markup.highlight]
+  codeFences = false
+  guessSyntax = false
+
+[outputFormats.feedxml]
+  mediaType = "application/rss+xml"
+  baseName = "feed"
+  isPlainText = true
+[outputFormats.feedjson]
+  mediaType = "application/json"
+  baseName = "feed"
+  isPlainText = true
+
+[outputs]
+  home = ["html", "feedxml", "feedjson"]
+
+[params]
+  kb_baseurl = "https://bekt.net"
+  kb_feed_title = "Posts by Kanat"
+  kb_github_repo = "https://github.com/Bekt/bekt.net"

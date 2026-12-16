@@ -1,24 +1,30 @@
-## bekt.net [![](https://api.netlify.com/api/v1/badges/72b359d9-9e21-4ed5-a386-e9c750e83d44/deploy-status)](https://app.netlify.com/sites/bekt-net-fa9d/deploys)
+## bekt.net
 
 Personal website.
 
 ## Development
 
+Requires [Hugo](https://gohugo.io/installation/) (`brew install hugo`).
+
 ```sh
-$ docker run --rm --volume="$PWD:/srv/jekyll" -p 4000:4000 -it jekyll/jekyll:4.2.0 jekyll serve --livereload
+$ hugo server   # http://localhost:1313
 ```
 
 ## Writing
 
-a. Manually add an .md file to _posts
+Add a Markdown file to `content/posts/`, named `YYYY-MM-DD-slug.md`, with front matter:
 
-b. Manage content via bekt.net/admin. This is managed by [Netlify CMS](https://www.netlifycms.org/docs/intro/) which auto-commits changes back to the repo.
+```yaml
+---
+title: My Post
+url: /p/my-post/
+tags: [foo]
+---
+```
 
-## Debugging
+## Stack
 
 - Namecheap - domain registrar
-- Cloudflare - DNS
-- Netlify - CDN
-- Github - code + deploy trigger
-- Jekyll - site generation
-- Netlify CMS - UI for content publishing
+- Cloudflare - DNS + hosting
+- GitHub - code
+- Hugo - site generation (`hugo --gc`, output in `public/`)

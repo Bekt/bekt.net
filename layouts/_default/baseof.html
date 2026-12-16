@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <title>{{ if .IsHome }}Kanat Bekt{{ else }}{{ .Title }} | Kanat Bekt{{ end }}</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/assets/img/favicon.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+
+  <link rel="stylesheet" href="/assets/css/normalize.min.css">
+  <link rel="stylesheet" href="/assets/css/hljs-github.min.css">
+  <link rel="stylesheet" href="/assets/css/fonts.css">
+  <link rel="stylesheet" href="/assets/style.css?{{ now.Format "060102" }}">
+
+
+</head>
+<body>
+  <div id="sidebar"><div class="sidebar">
+    <div class="logo">
+      <h1><a href="/">Kanat Bekt</a></h1>
+    </div>
+
+    <div class="logo-mobile">
+      <h1 class="hamburger">
+        <button type="button" id="hamburger" aria-expanded="false" aria-controls="sidebar-nav">&#x25BC; Kanat Bekt</button>
+      </h1>
+    </div>
+
+    <section id="sidebar-nav">
+      <div class="intro">
+        <p>
+          <img class="pic" src="/assets/img/avatar.jpg" width="140" height="140" alt="Kanat Bekt"/>
+        </p>
+        <p>
+          currently cto <a href="https://www.supplypike.com/" target="_blank">@supplypike</a><br/>
+          {{ partial "icon.html" "map-pin" }} fayetteville, ar
+        </p>
+        <p>startups, programming, business, <em>&</em> shower thoughts.</p>
+      </div>
+
+      <div class="links">
+        <span>Userful Links</span>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/puzzles">Programming Puzzles</a></li>
+        </ul>
+        <ul class="social">
+          <li><a href="mailto:bekt17+blog@gmail" class="icon-link" title="bekt17+blog@ gmail">{{ partial "icon.html" "mail" }}</a></li>
+          <li><a href="https://twitter.com/kanateven" class="icon-link" title="@kanateven on Twitter">{{ partial "icon.html" "x" }}</a></li>
+          <li><a href="https://github.com/Bekt" class="icon-link" title="@Bekt on GitHub">{{ partial "icon.html" "github" }}</a></li>
+          <li><a href="https://www.linkedin.com/in/bektemirov" class="icon-link" title="Kanat Bektemirov on LinkedIn">{{ partial "icon.html" "linkedin" }}</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p>Feed: <a href="/feed.json">JSON</a>
+            | <a href="/feed.xml">XML</a>
+        </p>
+        <p>
+          <small>Last build: {{ now.Format "2006-01-02 15:04" }}</small>
+        </p>
+      </div>
+    </section>
+  </div></div>
+
+  <div id="content">
+    <main>{{ block "main" . }}{{ end }}</main>
+  </div>
+
+  <script src="/assets/js/highlight.min.js"></script>
+  <script>
+    hljs.highlightAll();
+
+    var sidebar = document.getElementById('sidebar');
+    var toggle = document.getElementById('hamburger');
+    toggle.addEventListener('click', function() {
+      var open = sidebar.classList.toggle('mobile-visible');
+      toggle.setAttribute('aria-expanded', open);
+    });
+  </script>
+
+</body>
+</html>

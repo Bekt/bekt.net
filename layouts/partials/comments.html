@@ -1,0 +1,25 @@
+{{ if ne .Params.comments false }}
+<div id="disqus_thread"></div>
+<script>
+var disqus_config = function () {
+  this.page.url = "{{ site.Params.kb_baseurl }}{{ .RelPermalink }}";
+  this.page.identifier = "{{ .RelPermalink }}";
+};
+// Load Disqus only when the reader scrolls near the comments.
+(function() {
+  var thread = document.getElementById('disqus_thread');
+  function load() {
+    var s = document.createElement('script');
+    s.src = 'https://bekt.disqus.com/embed.js';
+    s.setAttribute('data-timestamp', +new Date());
+    document.head.appendChild(s);
+  }
+  if (!('IntersectionObserver' in window)) { load(); return; }
+  var io = new IntersectionObserver(function(entries) {
+    if (entries[0].isIntersecting) { io.disconnect(); load(); }
+  }, {rootMargin: '300px'});
+  io.observe(thread);
+})();
+</script>
+<noscript>Please enable JavaScript to view comments.</a></noscript>
+{{ end }}

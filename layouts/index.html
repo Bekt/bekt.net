@@ -1,0 +1,30 @@
+{{ define "main" }}
+<ul class="posts-list">
+{{ range where site.RegularPages "Section" "posts" }}
+<li>
+    <h1 class="title">
+      <a href="{{ .RelPermalink }}" title="{{ .Title }}">
+        {{ .Title }}
+      </a>
+    </h1>
+    <span class="info">
+      {{ .Date.Format "02 Jan 2006" }}
+      <span class="comments" hidden>|
+        <span class="disqus-comment-count" data-disqus-identifier="{{ .RelPermalink }}" data-disqus-url="{{ site.Params.kb_baseurl }}{{ .RelPermalink }}"></span>
+      </span>
+    </span>
+</li>
+{{ end }}
+</ul>
+
+<script>
+  // Disqus fills in the count text asynchronously; reveal only when it is > 0.
+  document.querySelectorAll('.disqus-comment-count').forEach(function(el) {
+    new MutationObserver(function() {
+      var m = el.textContent.match(/\d+/);
+      el.parentNode.hidden = !(m && parseInt(m[0], 10) > 0);
+    }).observe(el, {childList: true, characterData: true, subtree: true});
+  });
+</script>
+<script id="dsq-count-scr" src="https://bekt.disqus.com/count.js" async></script>
+{{ end }}
