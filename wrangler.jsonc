@@ -9,8 +9,7 @@
   },
   // Only serve on the custom domain below, never on *.workers.dev.
   "workers_dev": false,
-  // Test deployment. Change this to bekt.net (and set noindex = false in hugo.toml) at launch.
   "routes": [
-    { "pattern": "v2.bekt.net", "custom_domain": true }
+    { "pattern": "bekt.net", "custom_domain": true }
   ]
 }
