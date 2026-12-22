@@ -1,0 +1,9 @@
+{{- /* Renders DESIGN.md (color swatches from its YAML, then its prose) so the text lives in one place. */ -}}
+{{- $parts := split (readFile "DESIGN.md") "\n---\n" -}}
+{{- $tokens := transform.Unmarshal (strings.TrimPrefix "---\n" (index $parts 0)) -}}
+<ul class="swatches">
+{{- range $name, $hex := $tokens.colors }}
+<li><span style="background: {{ $hex | safeCSS }}"></span>{{ $name }}<br><code>{{ $hex }}</code></li>
+{{- end }}
+</ul>
+{{ .Page.RenderString (dict "display" "block") (index $parts 1) }}

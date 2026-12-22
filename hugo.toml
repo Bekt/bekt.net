@@ -31,3 +31,14 @@ disableKinds = ["section", "taxonomy", "term", "RSS"]
   kb_baseurl = "https://bekt.net"
   kb_feed_title = "Posts by Kanat"
   kb_github_repo = "https://github.com/Bekt/bekt.net"
+
+# Publish DESIGN.md at /DESIGN.md. Declaring a static mount replaces the default, so list both.
+[[module.mounts]]
+  source = "static"
+  target = "static"
+[[module.mounts]]
+  source = "DESIGN.md"
+  target = "static/DESIGN.md"
+[[module.mounts]]
+  source = "assets/icons"
+  target = "static/assets/icons"
