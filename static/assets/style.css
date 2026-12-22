@@ -133,6 +133,11 @@ body {
   line-height: 1.7;
 }
 
+#content.no-sidebar {
+  margin: 0 auto;
+  padding-left: 1em;
+}
+
 #sidebar {
   width: 280px;
   position: fixed;
@@ -150,7 +155,7 @@ body {
 }
 
 @media (min-width: 48em) {
-  #content {
+  #content:not(.no-sidebar) {
     padding-left: 296px;
   }
   .logo-mobile {
