@@ -5,9 +5,9 @@
   "compatibility_date": "2026-12-16",
   // Static site only: no Worker script, just the Hugo output.
   "assets": {
-    "directory": "./public"
+    "directory": "./public",
+    "not_found_handling": "404-page"
   },
-  // Only serve on the custom domain below, never on *.workers.dev.
   "workers_dev": false,
   "routes": [
     { "pattern": "bekt.net", "custom_domain": true }

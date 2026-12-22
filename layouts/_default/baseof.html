@@ -17,7 +17,8 @@
 
 </head>
 <body>
-  {{- if ne .Params.sidebar false }}
+  {{- $sidebar := and (ne .Params.sidebar false) (ne .Kind "404") }}
+  {{- if $sidebar }}
   <div id="sidebar"><div class="sidebar">
     <div class="logo">
       <h1><a href="/">Kanat Bekt</a></h1>
@@ -67,7 +68,7 @@
   </div></div>
   {{- end }}
 
-  <div id="content"{{ if eq .Params.sidebar false }} class="no-sidebar"{{ end }}>
+  <div id="content"{{ if not $sidebar }} class="no-sidebar"{{ end }}>
     <main>{{ block "main" . }}{{ end }}</main>
   </div>
 
